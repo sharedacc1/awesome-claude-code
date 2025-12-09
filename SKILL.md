@@ -1,8 +1,12 @@
+---
+name: awesome-claude-code
+description: Guide for working with the Awesome Claude Code repository. Use when editing THE_RESOURCES_TABLE.csv, generating README, adding resources, validating links, or understanding the CSV-first architecture of this curated resource list.
+version: 1.0.0
+---
+
 # Awesome Claude Code - AI Assistant Instructions
 
-This document contains everything you need to know to work with the Awesome Claude Code repository. Upload this file to Claude web/desktop for context.
-
----
+This skill provides everything you need to work with the Awesome Claude Code repository.
 
 ## Quick Reference
 
@@ -13,8 +17,6 @@ This document contains everything you need to know to work with the Awesome Clau
 | **Python** | 3.11+ |
 | **License** | MIT |
 | **Source of Truth** | `THE_RESOURCES_TABLE.csv` |
-
----
 
 ## Architecture: CSV-First Design
 
@@ -28,52 +30,48 @@ THE_RESOURCES_TABLE.csv  →  generate_readme.py  →  README.md
 
 **Critical Rule**: Never edit `README.md` directly. Always modify the CSV or templates, then run `make generate`.
 
----
-
 ## Directory Structure
 
 ```
 awesome-claude-code/
-├── THE_RESOURCES_TABLE.csv      # 📊 ALL resources (160+) - EDIT THIS
-├── README.md                    # 🚫 AUTO-GENERATED - DO NOT EDIT
-├── Makefile                     # 🔧 Development commands
-├── pyproject.toml               # 📦 Python config & ruff settings
-├── CONTRIBUTING.md              # 📝 User contribution guide
-├── HOW_IT_WORKS.md              # 📖 Technical documentation
+├── THE_RESOURCES_TABLE.csv      # ALL resources (160+) - EDIT THIS
+├── README.md                    # AUTO-GENERATED - DO NOT EDIT
+├── Makefile                     # Development commands
+├── pyproject.toml               # Python config and ruff settings
+├── CONTRIBUTING.md              # User contribution guide
+├── HOW_IT_WORKS.md              # Technical documentation
 │
-├── scripts/                     # 🐍 Automation (24 Python files)
-│   ├── generate_readme.py       #    Renders CSV → README
-│   ├── validate_links.py        #    URL validation + GitHub API
-│   ├── parse_issue_form.py      #    Parses GitHub issue forms
-│   ├── create_resource_pr.py    #    Creates PRs from approvals
-│   ├── sort_resources.py        #    Sorts CSV by category/name
-│   ├── add_resource.py          #    Interactive resource addition
-│   ├── add_category.py          #    Category management
-│   ├── category_utils.py        #    Category loading utilities
-│   └── generate_resource_id.py  #    Unique ID generation
+├── scripts/                     # Automation (24 Python files)
+│   ├── generate_readme.py       # Renders CSV to README
+│   ├── validate_links.py        # URL validation + GitHub API
+│   ├── parse_issue_form.py      # Parses GitHub issue forms
+│   ├── create_resource_pr.py    # Creates PRs from approvals
+│   ├── sort_resources.py        # Sorts CSV by category/name
+│   ├── add_resource.py          # Interactive resource addition
+│   ├── add_category.py          # Category management
+│   ├── category_utils.py        # Category loading utilities
+│   └── generate_resource_id.py  # Unique ID generation
 │
-├── templates/                   # 📄 README generation
-│   ├── README.template.md       #    Main structure template
-│   ├── categories.yaml          #    Category definitions (10 categories)
-│   ├── resource-overrides.yaml  #    Manual field overrides
-│   └── announcements.yaml       #    Announcements content
+├── templates/                   # README generation
+│   ├── README.template.md       # Main structure template
+│   ├── categories.yaml          # Category definitions (10 categories)
+│   ├── resource-overrides.yaml  # Manual field overrides
+│   └── announcements.yaml       # Announcements content
 │
-├── resources/                   # 📁 Sample resources (examples only)
-│   ├── slash-commands/          #    25+ command examples
-│   └── claude.md-files/         #    24+ CLAUDE.md examples
+├── resources/                   # Sample resources (examples only)
+│   ├── slash-commands/          # 25+ command examples
+│   └── claude.md-files/         # 24+ CLAUDE.md examples
 │
-├── tests/                       # 🧪 pytest test suite
+├── tests/                       # pytest test suite
 │   ├── test_generate_readme.py
 │   ├── test_sort_resources.py
 │   ├── test_category_utils.py
 │   └── test_add_resource.py
 │
 └── .github/
-    ├── workflows/               # ⚙️ CI/CD (6 workflows)
-    └── ISSUE_TEMPLATE/          #    Submission forms
+    ├── workflows/               # CI/CD (6 workflows)
+    └── ISSUE_TEMPLATE/          # Submission forms
 ```
-
----
 
 ## Essential Commands
 
@@ -86,7 +84,7 @@ make add_resource      # Interactive resource addition
 make add-category      # Add new category
 make submit            # One-command submission workflow
 
-# Validation & Generation
+# Validation and Generation
 make validate          # Validate ALL links in CSV
 make validate-single URL=<url>  # Validate single URL
 make generate          # Sort CSV + regenerate README
@@ -101,8 +99,6 @@ make test              # Run pytest suite
 make install           # Install dependencies
 make clean             # Remove generated files
 ```
-
----
 
 ## CSV Structure: THE_RESOURCES_TABLE.csv
 
@@ -124,14 +120,12 @@ make clean             # Remove generated files
 | `Description` | Yes | Brief description |
 | `Removed From Origin` | No | Tracks deleted resources |
 
----
-
 ## Resource ID Prefixes
 
 | Category | Prefix | Example |
 |----------|--------|---------|
 | Agent Skills | `skill` | `skill-1fc653a0` |
-| Workflows & Knowledge Guides | `wf` | `wf-a2b3c4d5` |
+| Workflows and Knowledge Guides | `wf` | `wf-a2b3c4d5` |
 | Tooling | `tool` | `tool-e6f7g8h9` |
 | Status Lines | `status` | `status-i0j1k2l3` |
 | Hooks | `hook` | `hook-m4n5o6p7` |
@@ -141,57 +135,44 @@ make clean             # Remove generated files
 | Alternative Clients | `client` | `client-y6z7a8b9` |
 | Official Documentation | `doc` | `doc-c0d1e2f3` |
 
----
-
 ## Categories (in order)
 
-1. **Agent Skills** 🤖 - Model-controlled configurations for specialized tasks
-2. **Workflows & Knowledge Guides** 🧠 - Tightly coupled resource sets
-3. **Tooling** 🧰 - Applications built on Claude Code
+1. **Agent Skills** - Model-controlled configurations for specialized tasks
+2. **Workflows and Knowledge Guides** - Tightly coupled resource sets
+3. **Tooling** - Applications built on Claude Code
    - IDE Integrations
    - Usage Monitors
    - Orchestrators
-4. **Status Lines** 📊 - Status bar customizations
-5. **Hooks** 🪝 - Lifecycle hook scripts
-6. **Output Styles** 💬 - Output formatting (deprecated)
-7. **Slash-Commands** 🔪 - Individual command files
-   - Version Control & Git
-   - Code Analysis & Testing
-   - Context Loading & Priming
-   - Documentation & Changelogs
+4. **Status Lines** - Status bar customizations
+5. **Hooks** - Lifecycle hook scripts
+6. **Output Styles** - Output formatting (deprecated)
+7. **Slash-Commands** - Individual command files
+   - Version Control and Git
+   - Code Analysis and Testing
+   - Context Loading and Priming
+   - Documentation and Changelogs
    - CI / Deployment
-   - Project & Task Management
+   - Project and Task Management
    - Miscellaneous
-8. **CLAUDE.md Files** 📂 - Project configuration files
+8. **CLAUDE.md Files** - Project configuration files
    - Language-Specific
    - Domain-Specific
-   - Project Scaffolding & MCP
-9. **Alternative Clients** 📱 - Alternative UIs for Claude Code
-10. **Official Documentation** 🏛️ - Anthropic resources
-
----
+   - Project Scaffolding and MCP
+9. **Alternative Clients** - Alternative UIs for Claude Code
+10. **Official Documentation** - Anthropic resources
 
 ## Python Coding Standards
 
-```python
-# Formatter: Ruff (line length: 100)
-# Linting rules: E, W, F, I, N, UP, B, C4, SIM
-# Python: 3.11+
-
-# Style
-- snake_case for functions/variables
-- PascalCase for classes
+- Formatter: Ruff (line length: 100)
+- Linting rules: E, W, F, I, N, UP, B, C4, SIM
+- Python: 3.11+
+- Style: snake_case for functions/variables, PascalCase for classes
 - Full type hints throughout
 - Docstrings: module, class, and function level
-
-# File organization
-- Scripts → scripts/
-- Templates → templates/
-- Tests → tests/ (prefix: test_)
-- Sample resources → resources/
-```
-
----
+- Scripts go in scripts/
+- Templates go in templates/
+- Tests go in tests/ (prefix: test_)
+- Sample resources go in resources/
 
 ## Common Workflows
 
@@ -226,8 +207,6 @@ make validate MAX_LINKS=50       # Limited
 make validate-single URL=https://github.com/user/repo
 ```
 
----
-
 ## CI/CD Workflows (.github/workflows/)
 
 | Workflow | Trigger | Purpose |
@@ -238,18 +217,14 @@ make validate-single URL=https://github.com/user/repo
 | `protect-labels.yml` | Label changes | Prevents unauthorized changes |
 | `notify-on-merge.yml` | PR merged | Sends badge notifications |
 
----
-
 ## Pre-commit Hooks
 
 The `.pre-commit-config.yaml` enforces:
-- ✅ Ruff linting and formatting
-- ✅ pytest test execution
-- ✅ README regeneration verification
-- ✅ Large file checks
-- ✅ YAML/JSON validation
-
----
+- Ruff linting and formatting
+- pytest test execution
+- README regeneration verification
+- Large file checks
+- YAML/JSON validation
 
 ## Environment Variables
 
@@ -259,25 +234,23 @@ The `.pre-commit-config.yaml` enforces:
 | `AWESOME_CC_PAT_PUBLIC_REPO` | Creating notification issues |
 | `CREATE_ISSUES` | Enable/disable notification system |
 
----
+## Rules
 
-## DO NOT ❌
+### Do Not
 
-- Edit `README.md` directly (it's auto-generated)
+- Edit `README.md` directly (it is auto-generated)
 - Skip `make generate` after CSV changes
 - Add resources without proper ID generation
 - Commit without running `make format` and `make test`
 - Use marketing language in descriptions
 
-## ALWAYS ✅
+### Always
 
 - Use `make generate` to update README
 - Run `make test` before committing
 - Follow CSV column order exactly
 - Use SPDX license identifiers
 - Keep descriptions concise and factual
-
----
 
 ## Troubleshooting
 
@@ -301,14 +274,11 @@ git add README.md
 ### Validation failing
 - Check URL returns HTTP 200
 - Ensure GitHub repos are public
-- Use override for special cases:
+- Use override for special cases in templates/resource-overrides.yaml:
   ```yaml
-  # templates/resource-overrides.yaml
   resource-id:
     skip_validation: true
   ```
-
----
 
 ## Template System
 
@@ -322,13 +292,11 @@ README generation uses these files in order:
 
 The `generate_readme.py` script combines these to produce `README.md`.
 
----
-
 ## Key Scripts Reference
 
 | Script | Purpose |
 |--------|---------|
-| `generate_readme.py` | CSV + templates → README |
+| `generate_readme.py` | CSV + templates to README |
 | `validate_links.py` | HTTP checks, GitHub API, license detection |
 | `parse_issue_form.py` | Extract form data from issues |
 | `create_resource_pr.py` | Create branches, commits, PRs |
@@ -336,8 +304,4 @@ The `generate_readme.py` script combines these to produce `README.md`.
 | `add_resource.py` | Interactive resource addition |
 | `add_category.py` | Category management |
 | `category_utils.py` | Load/validate categories |
-| `generate_resource_id.py` | Create unique `{prefix}-{hash}` IDs |
-
----
-
-*This document is designed to be uploaded to Claude web/desktop to provide full context for working with the Awesome Claude Code repository.*
+| `generate_resource_id.py` | Create unique prefix-hash IDs |
